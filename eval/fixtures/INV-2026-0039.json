@@ -1,0 +1,17 @@
+{
+    "invoiceNumber": "INV-2026-0039",
+    "attempts": [
+        {
+            "content": "I am sorry, I cannot read this document.",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 870
+        },
+        {
+            "content": "{\"supplier\":\"Horizon Data Systems\",\"invoiceNumber\":\"INV-2026-0039\",\"issuedAt\":\"2026-11-23\",\"dueAt\":\"2026-12-23\",\"currency\":\"USD\",\"subtotalCents\":430000,\"taxCents\":47300,\"totalCents\":477400,\"lineItems\":[{\"description\":\"Database migration engagement\",\"quantity\":1,\"unitPriceCents\":310000,\"amountCents\":310000},{\"description\":\"Post-migration support, 10 hours\",\"quantity\":10,\"unitPriceCents\":12000,\"amountCents\":120000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 915
+        }
+    ]
+}

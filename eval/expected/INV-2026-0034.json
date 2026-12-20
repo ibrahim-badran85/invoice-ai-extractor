@@ -1,0 +1,24 @@
+{
+    "supplier": "Blue Harbor Ltd",
+    "invoiceNumber": "INV-2026-0034",
+    "issuedAt": "2026-11-11",
+    "dueAt": "2026-12-11",
+    "currency": "EUR",
+    "subtotalCents": 410000,
+    "taxCents": 77900,
+    "totalCents": 487900,
+    "lineItems": [
+        {
+            "description": "Marine survey report",
+            "quantity": 1,
+            "unitPriceCents": 220000,
+            "amountCents": 220000
+        },
+        {
+            "description": "Port agency retainer",
+            "quantity": 2,
+            "unitPriceCents": 95000,
+            "amountCents": 190000
+        }
+    ]
+}

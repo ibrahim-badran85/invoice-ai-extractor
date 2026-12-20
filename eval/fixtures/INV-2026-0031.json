@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0031",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Northwind Trading FZE\",\"invoiceNumber\":\"INV-2026-0031\",\"issuedAt\":\"2026-11-04\",\"dueAt\":\"2026-12-04\",\"currency\":\"USD\",\"subtotalCents\":530000,\"taxCents\":58300,\"totalCents\":588300,\"lineItems\":[{\"description\":\"API integration package\",\"quantity\":2,\"unitPriceCents\":250000,\"amountCents\":500000},{\"description\":\"Developer training workshop\",\"quantity\":1,\"unitPriceCents\":30000,\"amountCents\":30000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

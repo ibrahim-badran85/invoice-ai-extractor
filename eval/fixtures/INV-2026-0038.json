@@ -1,0 +1,17 @@
+{
+    "invoiceNumber": "INV-2026-0038",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Sunspire Digital\",\"invoiceNumber\":\"INV-2026-0038\",\"issuedAt\":\"2026/11/20\",\"dueAt\":\"2026-12-20\",\"currency\":\"USD\",\"subtotalCents\":349000,\"taxCents\":38390,\"totalCents\":387390,\"lineItems\":[{\"description\":\"SEO audit\",\"quantity\":1,\"unitPriceCents\":85000,\"amountCents\":85000},{\"description\":\"Content production, 8 articles\",\"quantity\":8,\"unitPriceCents\":18000,\"amountCents\":144000},{\"description\":\"Analytics dashboard\",\"quantity\":1,\"unitPriceCents\":120000,\"amountCents\":120000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 980
+        },
+        {
+            "content": "{\"supplier\":\"Sunspire Digital\",\"invoiceNumber\":\"INV-2026-0038\",\"issuedAt\":\"2026-11-20\",\"dueAt\":\"2026-12-20\",\"currency\":\"USD\",\"subtotalCents\":349000,\"taxCents\":38390,\"totalCents\":387390,\"lineItems\":[{\"description\":\"SEO audit\",\"quantity\":1,\"unitPriceCents\":85000,\"amountCents\":85000},{\"description\":\"Content production, 8 articles\",\"quantity\":8,\"unitPriceCents\":18000,\"amountCents\":144000},{\"description\":\"Analytics dashboard\",\"quantity\":1,\"unitPriceCents\":120000,\"amountCents\":120000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 1010
+        }
+    ]
+}

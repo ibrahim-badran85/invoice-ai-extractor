@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0035",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Atlas Retail Group\",\"invoiceNumber\":\"INV-2026-0035\",\"issuedAt\":\"2026-11-13\",\"dueAt\":\"2026-12-13\",\"currency\":\"AED\",\"subtotalCents\":855000,\"taxCents\":42750,\"totalCents\":897750,\"lineItems\":[{\"description\":\"Store fixture installation\",\"quantity\":1,\"unitPriceCents\":480000,\"amountCents\":480000},{\"description\":\"POS terminal configuration\",\"quantity\":4,\"unitPriceCents\":45000,\"amountCents\":180000},{\"description\":\"Staff training session\",\"quantity\":2,\"unitPriceCents\":60000,\"amountCents\":120000},{\"description\":\"Onsite support, half day\",\"quantity\":1,\"unitPriceCents\":75000,\"amountCents\":75000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

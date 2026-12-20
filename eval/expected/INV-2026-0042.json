@@ -1,0 +1,24 @@
+{
+    "supplier": "Harbourline Shipping Agency",
+    "invoiceNumber": "INV-2026-0042",
+    "issuedAt": "2026-11-28",
+    "dueAt": "2026-12-28",
+    "currency": "USD",
+    "subtotalCents": 345000,
+    "taxCents": 37950,
+    "totalCents": 382950,
+    "lineItems": [
+        {
+            "description": "Container handling and terminal charges for the Jebel Ali shipment",
+            "quantity": 2,
+            "unitPriceCents": 145000,
+            "amountCents": 290000
+        },
+        {
+            "description": "Documentation and bill of lading",
+            "quantity": 1,
+            "unitPriceCents": 55000,
+            "amountCents": 55000
+        }
+    ]
+}

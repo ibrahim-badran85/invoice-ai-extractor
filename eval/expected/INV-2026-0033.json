@@ -1,0 +1,30 @@
+{
+    "supplier": "Levant Logistics SAL",
+    "invoiceNumber": "INV-2026-0033",
+    "issuedAt": "2026-11-09",
+    "dueAt": "2026-12-09",
+    "currency": "USD",
+    "subtotalCents": 252000,
+    "taxCents": 27720,
+    "totalCents": 279720,
+    "lineItems": [
+        {
+            "description": "Freight forwarding, Beirut to Jebel Ali",
+            "quantity": 1,
+            "unitPriceCents": 145000,
+            "amountCents": 145000
+        },
+        {
+            "description": "Customs clearance fee",
+            "quantity": 1,
+            "unitPriceCents": 62000,
+            "amountCents": 62000
+        },
+        {
+            "description": "Warehouse handling, 3 days",
+            "quantity": 3,
+            "unitPriceCents": 15000,
+            "amountCents": 45000
+        }
+    ]
+}

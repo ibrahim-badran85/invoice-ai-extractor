@@ -1,0 +1,18 @@
+{
+    "supplier": "Olive Branch Studio",
+    "invoiceNumber": "INV-2026-0037",
+    "issuedAt": "2026-11-18",
+    "dueAt": "2026-12-18",
+    "currency": "EUR",
+    "subtotalCents": 132000,
+    "taxCents": 0,
+    "totalCents": 132000,
+    "lineItems": [
+        {
+            "description": "Illustration set, 12 pieces",
+            "quantity": 1,
+            "unitPriceCents": 132000,
+            "amountCents": 132000
+        }
+    ]
+}

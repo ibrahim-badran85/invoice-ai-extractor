@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0040",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Zayed Facilities LLC\",\"invoiceNumber\":\"INV-2026-0040\",\"issuedAt\":\"2026-11-25\",\"dueAt\":\"2026-12-25\",\"currency\":\"AED\",\"subtotalCents\":171000,\"taxCents\":8550,\"totalCents\":179550,\"lineItems\":[{\"description\":\"AC maintenance, quarterly\",\"quantity\":2,\"unitPriceCents\":38000,\"amountCents\":76000},{\"description\":\"Emergency callout\",\"quantity\":1,\"unitPriceCents\":95000,\"amountCents\":95000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0036",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Meridian Apps\",\"invoiceNumber\":\"INV-2026-0036\",\"issuedAt\":\"2026-11-16\",\"dueAt\":\"2026-12-16\",\"currency\":\"USD\",\"subtotalCents\":232000,\"taxCents\":25520,\"totalCents\":257520,\"lineItems\":[{\"description\":\"Mobile app maintenance, November\",\"quantity\":1,\"unitPriceCents\":160000,\"amountCents\":160000},{\"description\":\"Crash triage and hotfix\",\"quantity\":3,\"unitPriceCents\":24000,\"amountCents\":72000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

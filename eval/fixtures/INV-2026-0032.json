@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0032",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Cedar & Co\",\"invoiceNumber\":\"INV-2026-0032\",\"issuedAt\":\"2026-11-06\",\"dueAt\":\"2026-12-06\",\"currency\":\"USD\",\"subtotalCents\":180000,\"taxCents\":0,\"totalCents\":180000,\"lineItems\":[{\"description\":\"Brand identity refresh\",\"quantity\":1,\"unitPriceCents\":180000,\"amountCents\":180000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

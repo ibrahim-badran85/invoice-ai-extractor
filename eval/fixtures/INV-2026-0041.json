@@ -1,0 +1,11 @@
+{
+    "invoiceNumber": "INV-2026-0041",
+    "attempts": [
+        {
+            "content": "{\"supplier\":\"Cedrus Cloud Services\",\"invoiceNumber\":\"INV-2026-0041\",\"issuedAt\":\"2026-11-27\",\"dueAt\":\"2026-12-27\",\"currency\":\"USD\",\"subtotalCents\":496000,\"taxCents\":54560,\"totalCents\":550560,\"lineItems\":[{\"description\":\"Cloud hosting, annual\",\"quantity\":1,\"unitPriceCents\":420000,\"amountCents\":420000},{\"description\":\"Backup storage, 2 TB\",\"quantity\":2,\"unitPriceCents\":38000,\"amountCents\":76000}]}",
+            "promptTokens": 940,
+            "completionTokens": 180,
+            "latencyMs": 940
+        }
+    ]
+}

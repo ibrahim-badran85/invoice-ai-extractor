@@ -1,0 +1,46 @@
+x-app-env: &app-env
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: http://localhost:8080
+  LOG_LEVEL: info
+  DB_CONNECTION: mysql
+  DB_HOST: db
+  DB_PORT: "3306"
+  DB_DATABASE: invoice_extractor
+  DB_USERNAME: extractor
+  DB_PASSWORD: secret
+  LLM_PROVIDER: fake
+  OPENAI_API_KEY: ""
+  LLM_MAX_COST_PER_DOCUMENT_MICROS: "20000"
+
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: invoice_extractor
+      MYSQL_USER: extractor
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uextractor", "-psecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      <<: *app-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
