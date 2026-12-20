@@ -6,6 +6,40 @@ The interesting part is not the model call. It is what happens around it: a stri
 
 ![ci](https://github.com/ibrahim-badran85/invoice-ai-extractor/actions/workflows/ci.yml/badge.svg)
 
+## Architecture
+
+```
+  browser
+     │  HTML + JS from public/ (built from frontend/)
+     ▼
+  React page  ──── POST /api/extract, multipart PDF ────►  Laravel 12 API
+  (frontend/)                                                   │
+                                                                ├─ PDF text (smalot/pdfparser)
+                                                                ├─ LlmProvider: fake | OpenAI
+                                                                ├─ schema + arithmetic validation
+                                                                ├─ one repair attempt
+                                                                └─ rule-based parser as the floor
+                                                                │
+                                                                ▼
+                                                        MySQL: extraction_runs
+```
+
+**What it is.** A service that turns a supplier's PDF invoice into validated JSON, and a single page that lets you drop a PDF in and see what came back: the fields, the status of the answer, the warnings, and what the run cost.
+
+**What it talks to.**
+
+| Repo | Role | How it connects |
+| --- | --- | --- |
+| `invoice-ai-extractor` (this repo) | Reads inbound supplier invoices into structured fields | Laravel serves `/api/*` and the built React page from `public/` |
+| [orders-invoices-api](https://github.com/ibrahim-badran85/orders-invoices-api) | The system of record for customers, orders and invoices, plus its dashboard | Not called at runtime. The fields this service returns (supplier, invoice number, dates, currency, line items, tax, total) are the ones that app stores, which is what makes this an intake step rather than a separate toy |
+| [invoice-delivery-service](https://github.com/ibrahim-badran85/invoice-delivery-service) | Emails an invoice the API has issued | The outbound mirror of this inbound path: this one reads a PDF, that one writes one |
+
+**How to run it.** `docker compose up --build`, then open <http://localhost:8080> for the page or post a PDF to `/api/extract`. Details under [Run it](#run-it).
+
+**How to test it.** `composer test` for the API (30 PHPUnit tests) and `npm --prefix frontend test` for the page (17 Vitest tests), both in CI. `php artisan eval:run` scores the pipeline against twelve sample invoices. Details under [Tests](#tests) and [Evaluation](#evaluation).
+
+**A real request.** The [API](#api) section has the exact JSON that comes back for `eval/invoices/INV-2026-0031.pdf`, and the screenshots below are that same file going through this page.
+
 ## What it does
 
 - `POST /api/extract` with a PDF, and get back validated JSON plus the run's metadata: provider, model, attempts, tokens, cost, latency.
@@ -15,6 +49,23 @@ The interesting part is not the model call. It is what happens around it: a stri
 - Every run is stored with its token counts, cost, latency and status, so cost and quality are measurable rather than anecdotal.
 - `php artisan eval:run` scores the pipeline against twelve sample invoices and prints per-field accuracy.
 
+## The page
+
+![The upload page](docs/screenshots/upload.png)
+
+Drop in a PDF and the page posts it to the same `/api/extract` endpoint the `curl` examples use. It rejects a non-PDF or a file over 10 MB in the browser, so the server never sees an upload it would refuse anyway.
+
+![The extracted fields](docs/screenshots/extracted.png)
+
+What comes back is deliberately more than the fields:
+
+- **The status is shown, not hidden.** `extracted` means the first model answer passed validation, `repaired` means a second attempt was needed, `fallback` means the rule-based parser answered instead. A page that only showed the fields would hide the interesting part.
+- **The cost and latency are on the screen**, because the whole design is built around a per-document ceiling. If a run costs more than it should, you can see it without reading logs.
+- **Warnings and validation errors are listed as sentences**, as the service returned them, next to a collapsible raw JSON panel for the full response.
+- **Money is formatted in one place.** `src/lib/money.ts` turns integer minor units into a currency string; nothing else divides by 100.
+
+Laravel serves the build: `npm run build` writes into `public/`, and `routes/web.php` hands every non-API path to `index.html`. If the page has not been built, that route answers 503 with the command to run instead of a blank 404.
+
 ## Stack
 
 | Piece | Choice |
@@ -23,8 +74,10 @@ The interesting part is not the model call. It is what happens around it: a stri
 | PDF text | smalot/pdfparser, no external binaries |
 | LLM | OpenAI Chat Completions with structured outputs, behind an `LlmProvider` interface |
 | Database | MySQL 8.4 in compose, in-memory SQLite in tests |
-| Tests | PHPUnit 11, 27 tests, 83 assertions |
-| Runtime | Docker image with `php artisan serve` on port 8080 |
+| Page | React 19, TypeScript, Vite 8 |
+| API tests | PHPUnit 11, 30 tests, 91 assertions |
+| Page tests | Vitest 5 with Testing Library, 17 tests in 3 files |
+| Runtime | Docker image with `php artisan serve` on port 8080, page built in a Node stage |
 
 ## Run it
 
@@ -32,7 +85,7 @@ The interesting part is not the model call. It is what happens around it: a stri
 docker compose up --build
 ```
 
-Then:
+Then open <http://localhost:8080> and upload `eval/invoices/INV-2026-0031.pdf`, or use the API directly:
 
 ```bash
 curl -s -X POST http://localhost:8080/api/extract \
@@ -42,15 +95,20 @@ curl -s -X POST http://localhost:8080/api/extract \
 
 The default provider is `fake`: it answers from the fixtures in `eval/fixtures`, so the whole pipeline runs with no API key and no network. To use a real model, set `LLM_PROVIDER=openai` and `OPENAI_API_KEY` in the environment.
 
-Without Docker:
+Without Docker you need PHP 8.3, a MySQL 8 database, Node 22 and two terminals:
 
 ```bash
 composer install
 cp .env.example .env          # point DB_* at your MySQL
 php artisan key:generate
 php artisan migrate
-php artisan serve --port=8080
+php artisan serve --port=8080          # terminal 1: API and the built page
+
+npm --prefix frontend ci
+npm --prefix frontend run dev          # terminal 2: Vite on :5174, proxies /api to :8080
 ```
+
+`npm --prefix frontend run build` writes the production page into `public/`, which is what Laravel serves in one process. The Vite dev server is only for working on the page.
 
 The sample PDFs are generated, not collected: `php tools/make-samples.php` rebuilds `eval/invoices`, `eval/expected` and `eval/fixtures` from the data in that script. Every supplier, address and amount in them is invented.
 
@@ -188,7 +246,8 @@ The honest read of the 75% baseline is that the sample set is clean: it is rende
 ## Tests
 
 ```bash
-composer test
+composer test                     # API: 30 PHPUnit tests
+npm --prefix frontend test        # page: 17 Vitest tests
 ```
 
 ```
@@ -209,11 +268,22 @@ composer test
   PASS  Tests\Unit\PromptBuilderTest
   PASS  Tests\Unit\RuleBasedParserTest
 
-  Tests:    27 passed (83 assertions)
+  Tests:    30 passed (91 assertions)
   Duration: 0.36s
 ```
 
 The feature tests go through the HTTP layer with `RefreshDatabase` and a real PDF from the sample set, so routing, upload handling, the extractor, the validator, the fallback and the run record are all exercised together. The cost-ceiling test asserts the provider was never called, which is the part that actually matters.
+
+The page tests run against a fake API client, so they test the page rather than the network:
+
+```
+ ✓ src/api/client.test.ts (4 tests)          multipart upload, envelope, error mapping
+ ✓ src/lib/money.test.ts (7 tests)           minor units, dates, cost, latency, tokens
+ ✓ src/pages/ExtractPage.test.tsx (6 tests)  choose, submit, result, refusal, guard rails
+
+ Test Files  3 passed (3)
+      Tests  17 passed (17)
+```
 
 ## Layout
 
@@ -228,6 +298,13 @@ eval/
   invoices/  expected/  fixtures/
 tools/make-samples.php    rebuilds the evaluation set
 tests/Feature  tests/Unit
+frontend/
+  src/api/            the upload client, types and error mapping
+  src/lib/            money, dates, cost and status formatting
+  src/pages/          the upload and result page
+  src/test/           test setup, fixtures, render helper
+public/               Laravel front controller and the built page
+routes/web.php        serves the built single page for every non-API route
 ```
 
 ## What I would do next
